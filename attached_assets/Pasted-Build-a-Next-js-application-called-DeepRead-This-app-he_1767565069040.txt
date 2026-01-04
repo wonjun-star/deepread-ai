@@ -1,0 +1,37 @@
+Build a Next.js application called "DeepRead". This app helps users improve their literacy by solving Korean SAT (CSAT) style reading comprehension problems based on the latest global tech news.
+
+### Tech Stack
+- Framework: Next.js (App Router)
+- Language: TypeScript
+- Styling: Tailwind CSS
+- External Libraries: `rss-parser` (to fetch news), `@google/generative-ai` (to generate content)
+
+### Features & Logic
+
+1. **Backend API (`app/api/generate/route.ts`)**
+   - Use `rss-parser` to fetch the latest article from TechCrunch RSS feed ('https://techcrunch.com/feed/').
+   - Initialize Google Gemini API using `process.env.GEMINI_API_KEY`.
+   - **Crucial Step**: Send the fetched English article to Gemini and request a response in a strict JSON format.
+   - **Gemini System Prompt Instructions**:
+     - "You are a professional exam writer for the Korean CSAT (수능). Analyze the provided English tech article."
+     - "Rewrite the core content into a high-level 'Korean non-fiction (비문학)' passage. The tone should be dry, analytical, and academic, around 1000 characters."
+     - "Create 3 multiple-choice questions (5 options each) based on the passage. The questions should test deep understanding, inference, and vocabulary."
+     - "Provide a clear explanation for the correct answer."
+     - "Output MUST be valid JSON with this structure: `{ koreanTitle: string, koreanArticle: string, quiz: [{ question: string, options: string[], answerIndex: number, explanation: string }] }`."
+
+2. **Frontend UI (`app/page.tsx`)**
+   - Show a clean, academic, and minimalist design.
+   - **Loading State**: Show a message like "Searching for the latest tech news..." while fetching data.
+   - **Content Display**: Display the generated Korean title and article clearly.
+   - **Quiz Section**: Render the 3 questions below the article.
+   - **Interactivity**:
+     - Allow users to select an option for each question.
+     - A "Submit" button checks the answers.
+     - After submission, highlight the correct answer (Green) and user's wrong answer (Red).
+     - Show the "Explanation" text only after submission.
+   - Add a "Refresh" button to fetch and generate a new test.
+
+### Environment Variables
+- The app needs `GEMINI_API_KEY`. I will add this to the Replit Secrets manually. Please ensure the code uses `process.env.GEMINI_API_KEY`.
+
+Start by installing the necessary dependencies and setting up the file structure.
