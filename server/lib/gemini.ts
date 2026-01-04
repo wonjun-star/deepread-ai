@@ -4,7 +4,7 @@ import { generateResponseSchema } from "@shared/schema";
 // Initialize Gemini
 // Note: User said they'd add GEMINI_API_KEY.
 // We fallback to empty string to prevent crash on init, but it will fail on call if missing.
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
+const genAI = new GoogleGenerativeAI("AIzaSyDPS7qWSecenE-Ff4tPVCfq0UfkEh4nHR4");
 // Using gemini-1.5-flash as requested by the user
 const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
