@@ -5,8 +5,8 @@ import { generateResponseSchema } from "@shared/schema";
 // Note: User said they'd add GEMINI_API_KEY.
 // We fallback to empty string to prevent crash on init, but it will fail on call if missing.
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
-// Using gemini-1.5-flash-latest which is more reliably available in some regions
-const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash-latest" });
+// Using gemini-1.5-pro which is usually more reliably available in many regions
+const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
 
 export async function generateKoreanQuiz(articleText: string) {
   // Truncate article text to avoid token limits if it's extremely long, 
